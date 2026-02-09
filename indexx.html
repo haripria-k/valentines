@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day Kuttu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* Falling Hearts & Roses */
+.falling {
+  position: fixed;
+  top: -50px;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Center Container */
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Cat */
+.cat {
+  width: 220px;
+}
+
+/* Message */
+.message {
+  font-size: 36px;
+  color: #ff2e63;
+  font-weight: bold;
+  margin-top: 15px;
+  text-shadow: 0 0 15px rgba(255,105,180,0.7);
+}
+
+/* Button */
+button {
+  background: #ff4d88;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff2e63;
+}
+
+/* Letter */
+.letter {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 30px;
+  width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.closeBtn {
+  margin-top: 15px;
+  background: #ff4d88;
+}
+
+/* Fireworks */
+#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+  <img src="cat.png" class="cat">
+  <div class="message">
+    Happy Valentine's Day Kuttu ❤️
+  </div>
+  <button onclick="openLetter()">Tap me Kuttu 💌</button>
+</div>
+
+<div class="letter" id="loveLetter">
+  <h3>HI Kuttu 💕</h3>
+  <p>
+    Thank you for being my calm in chaos,<br>
+    I really value and appreciate your presence in my life,<br>
+    Happy Valentine's Day!!!<br><br>
+    ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+  </p>
+  <button class="closeBtn" onclick="closeLetter()">Close</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+/* Falling Hearts & Roses */
+function createFallingItem(symbol) {
+  const item = document.createElement("div");
+  item.classList.add("falling");
+  item.innerHTML = symbol;
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.fontSize = Math.random() * 25 + 15 + "px";
+  item.style.animationDuration = Math.random() * 4 + 4 + "s";
+  document.body.appendChild(item);
+  setTimeout(() => item.remove(), 8000);
+}
+
+setInterval(() => createFallingItem("💖"), 300);
+setInterval(() => createFallingItem("🌹"), 500);
+
+
+/* 💖 HEART-SHAPED FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createHeartFirework(cx, cy) {
+  for (let t = 0; t < Math.PI * 2; t += 0.15) {
+    let x = 16 * Math.pow(Math.sin(t), 3);
+    let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+    particles.push({
+      x: cx,
+      y: cy,
+      dx: x,
+      dy: y,
+      alpha: 1,
+      color: `hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, index) => {
+    p.x += p.dx * 0.3;
+    p.y += p.dy * 0.3;
+    p.alpha -= 0.01;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = p.color.replace("60%)", `60%,${p.alpha})`).replace("hsl", "hsla");
+    ctx.fill();
+
+    if (p.alpha <= 0) {
+      particles.splice(index, 1);
+    }
+  });
+
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+/* Open Letter */
+function openLetter() {
+  document.getElementById("loveLetter").style.display = "block";
+
+  createHeartFirework(window.innerWidth/2, window.innerHeight/2);
+
+  setTimeout(() => 
+    createHeartFirework(Math.random()*window.innerWidth, window.innerHeight/3), 600);
+}
+
+function closeLetter() {
+  document.getElementById("loveLetter").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
